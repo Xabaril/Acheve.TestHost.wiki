@@ -81,4 +81,4 @@ Both methods (_**WithDefaultIdentity**_ and _**WithIdentity**_) accept an **IEnu
 
 The extension method `IsSuccessStatusCodeOrThrow` will validate that the status code in the response is a valid one (in the 2xx range) or it will read the content of the non valid response trying to add context to the failed test.
 
-For this basic scenario the default TestServer schema is used and configured. It´s value is "TestServer" and is defined in the class _*TestServerDefaults*_.
+For this basic scenario the default TestServer schema is used and configured. It´s value is _TestServer_ and is defined in the class _**TestServerDefaults**_.
