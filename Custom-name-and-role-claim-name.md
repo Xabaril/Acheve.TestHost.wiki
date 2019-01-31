@@ -13,7 +13,8 @@ Role claim type will be used when you call _**claimsPrincipal.IsInRole("Administ
 
 If your identity provider use another type for this claim you should change the default value.
 
-In the _**TestServerOptions**_, you can configure the claim type your application will use. 
+
+In the _**TestServerOptions**_, you can configure the claim type your application will use. By default it will use the default claim names used in the framework.
 
 ```
 services.AddAuthentication(TestServerDefaults.AuthenticationScheme)
