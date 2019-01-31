@@ -64,7 +64,7 @@ In this event you have the chance to access the full authentication context with
                                                        
                 context.Principal = myPrincipalProvider.GetPrincipalFromId(principalId);
                             
-                context.Success();
+                context.Success(); // Will produce a success authentication
 
                 return Task.CompletedTask;
             }
