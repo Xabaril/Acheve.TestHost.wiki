@@ -1,15 +1,6 @@
 ## Name and Role claim names
 
-In order to maintain backwards compatibility there are 2 claim types with special treatment: **name** and **role**.
-
-```
-services.AddAuthentication(TestServerAuthenticationDefaults.AuthenticationScheme)
-    .AddTestServerAuthentication(options =>
-    {
-        options.NameClaimType = "name";
-        options.RoleClaimType = "role";
-    });
-```
+In .Net Core, in order to maintain backwards compatibility with .Net Standard and the Full Framework, there are 2 claim types with special treatment: **name** and **role**.
 
 ### Name
 
@@ -21,3 +12,14 @@ If your identity provider use another type for this claim you should change the 
 Role claim type will be used when you call claimsPrincipal.IsInRole("Administrator"). By default the infrastucture use the value of _**ClaimTypes.Role**_ property which is **"http://schemas.microsoft.com/ws/2008/06/identity/claims/role"**.
 
 If your identity provider use another type for this claim you should change the default value.
+
+In the _**TestServerOptions**_, you can configure the claim type your application will use. 
+
+```
+services.AddAuthentication(TestServerDefaults.AuthenticationScheme)
+    .AddTestServer(options =>
+    {
+        options.NameClaimType = "name";
+        options.RoleClaimType = "role";
+    });
+```
