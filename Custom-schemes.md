@@ -12,14 +12,14 @@ We can do this by setting the _**AuthenticationSchemes**_ in the Authorize attri
 
 ```
 [Authorize(AuthenticationSchemes = "Bearer")]
-[HttpGet("schema")]
+[HttpGet("scheme")]
 public IActionResult ValuesWithSchema()
 {
     return Ok(new[] { "Value1", "Value2" });
 }
 ```
 
-In this case, we should register the TestServer authentication handler with the schema we expect to use:
+In this case, we should register the TestServer authentication handler with the scheme we expect to use:
 
 ```
 public void ConfigureServices(IServiceCollection services)
@@ -34,14 +34,14 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-And we must include the schema we want to use when we use the _**.WithIdentity**_ extension method:
+And we must include the scheme we want to use when we use the _**.WithIdentity**_ extension method:
 
 ```
 [Fact]
 public async Task Authorized_User_Should_Get_200_Using_A_Specific_Scheme()
 {
     var response = await _fixture.Server.CreateHttpApiRequest<ValuesController>(controller => controller.ValuesWithSchema())
-        .WithIdentity(Identities.User, "Bearer")
+        .WithIdentity(Identities.User, scheme: "Bearer")
         .GetAsync();
 
      await response.IsSuccessStatusCodeOrThrow();
