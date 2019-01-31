@@ -52,7 +52,7 @@ In this event you have the chance to access the full authentication context with
         };
     });
 ```
-* Completely bypass the handler and call the Success, Fail or NoResult methods in the event. In this case, the handler will use the authentication context result.
+* Completely bypass the handler and call the _Success_, _Fail_ or _NoResult_ methods in the event. In this case, the handler will use the authentication context result.
 ```
     .AddTestServer(options =>
     {
