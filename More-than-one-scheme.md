@@ -44,7 +44,7 @@ options.AddPolicy(Default, builder =>
 
 Either the one you choose, the behavior is the same. The default authentication scheme configured will be ignored and only the specified schemes will be used.
 
-### Add a call to _.WithIdentity_ for scheme in the request
+### Add a call to _.WithIdentity_ per scheme in the request
 You should include a call to **.WithIdentity** per schema in the tests.
 ```
 [Fact]
