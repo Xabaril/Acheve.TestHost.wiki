@@ -52,3 +52,22 @@ In this event you have the chance to access the full authentication context with
         };
     });
 ```
+* Completely bypass the handler and call the Success, Fail or NoResult methods in the event. In this case, the handler will use the authentication context result.
+```
+    .AddTestServer(options =>
+    {
+        options.Events = new TestServerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                string principalId = context.Request.Headers["X-Custom-Header"];
+                                                       
+                context.Token = myPrincipalProvider.GetPrincipalFromId(principalId);
+                            
+                context.Success();
+
+                return Task.CompletedTask;
+            }
+        };
+    });
+```
