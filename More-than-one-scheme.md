@@ -42,4 +42,21 @@ options.AddPolicy(Default, builder =>
 });
 ```
 
+Either the one you choose, the behavior is the same. The default authentication scheme configured will be ignored and only the specified schemes will be used.
+
 ### Add a call to .WithIdentity for scheme in the request
+You should include a call to **.WithIdentity** per schema in the tests.
+```
+[Fact]
+public async Task When_Use_Different_Schemas_We_Are_Authenticated()
+{
+    var builder = _fixture.Server.CreateHttpApiRequest<SchemasController>(controller => controller.Values());
+
+    var response = await builder
+        .WithIdentity(Identities.Scheme1Claims, "scheme1")
+        .WithIdentity(Identities.Scheme2Claims, "scheme2")
+        .GetAsync();
+
+    await response.IsSuccessStatusCodeOrThrow();
+}
+```
