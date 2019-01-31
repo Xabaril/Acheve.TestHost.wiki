@@ -4,12 +4,12 @@ In .Net Core, in order to maintain backwards compatibility with .Net Standard an
 
 ### Name
 
-Name claim type will be used when you request a _**claimsPrincipal.Identity.Name**_ property. By default the infrastucture use the value of _**ClaimTypes.Name**_ property which is **"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name"**. 
+Name claim type will be used when you request a _**claimsPrincipal.Identity.Name**_ property. By default the infrastucture use the value of _**ClaimTypes.Name**_ property which is _http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name_. 
 
 If your identity provider use another type for this claim you should change the default value. For example, if you use IdentityServer to issue the JWT tokens, by default it uses the **"name"** type for this claim.
 
 ### Role
-Role claim type will be used when you call claimsPrincipal.IsInRole("Administrator"). By default the infrastucture use the value of _**ClaimTypes.Role**_ property which is **"http://schemas.microsoft.com/ws/2008/06/identity/claims/role"**.
+Role claim type will be used when you call claimsPrincipal.IsInRole("Administrator"). By default the infrastucture use the value of _**ClaimTypes.Role**_ property which is _http://schemas.microsoft.com/ws/2008/06/identity/claims/role_.
 
 If your identity provider use another type for this claim you should change the default value.
 
