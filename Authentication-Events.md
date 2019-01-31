@@ -35,3 +35,20 @@ Header value: {scheme} [serialized data]
 
 In this event you have the chance to access the full authentication context with two main purposes:
 * Set the Token value of the context from other source. For example, you send a custom header with a value that identify a serialized **AuthenticationTicket** in a database. You can set ```context.Ticket = "Your serialized ticket"``` instead of use the **.WithIdentity** extension methods.
+
+```
+    .AddTestServer(options =>
+    {
+        options.Events = new TestServerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                string ticketId = context.Request.Headers["X-Custom-Header"];
+                                                      
+                context.Token = myTicketProvider.GetSerializedTokenFromId(ticketId);
+
+                return Task.CompletedTask;
+            }
+        };
+    });
+```
