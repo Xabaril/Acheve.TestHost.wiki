@@ -62,7 +62,7 @@ In this event you have the chance to access the full authentication context with
             {
                 string principalId = context.Request.Headers["X-Custom-Header"];
                                                        
-                context.Token = myPrincipalProvider.GetPrincipalFromId(principalId);
+                context.Principal = myPrincipalProvider.GetPrincipalFromId(principalId);
                             
                 context.Success();
 
