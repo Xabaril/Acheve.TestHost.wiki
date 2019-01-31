@@ -1,6 +1,6 @@
 # Startup
 
-In the TestServer startup class you shoud include the authentication service and configure the .Net Core authentication handlers you want to use. In this case, the TestServerAuthentication handler with its default scheme as the default scheme.
+In the TestServer startup class you should include the authentication service and configure the .Net Core authentication handlers you want to use. In this case, the TestServer handler with its default scheme as the default scheme.
 
 ```
 public class TestStartup
@@ -9,11 +9,13 @@ public class TestStartup
     {
         services.AddAuthentication(options =>
         {
-            options.DefaultScheme = TestServerAuthenticationDefaults.AuthenticationScheme;
+            options.DefaultScheme = TestServerDefaults.AuthenticationScheme;
         })
-           .AddTestServerAuthentication();
+           .AddTestServer();
 
-        var mvcCoreBuilder = services.AddMvcCore();
+        var mvcCoreBuilder = services.AddMvcCore()
+            .SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+
         ApiConfiguration.ConfigureCoreMvc(mvcCoreBuilder);
     }
 
@@ -67,15 +69,6 @@ In your tests you can use an **HttpClient** with default credentials or build th
             await response.IsSuccessStatusCodeOrThrow();
         }
 
-        [Fact]
-        public async Task Anonymous()
-        {
-            var response = await _server.CreateRequest("api/values/public")
-                .GetAsync();
-
-            await response.IsSuccessStatusCodeOrThrow();
-        }
-
         public void Dispose()
         {
             _server.Dispose();
@@ -87,3 +80,5 @@ In your tests you can use an **HttpClient** with default credentials or build th
 Both methods (_**WithDefaultIdentity**_ and _**WithIdentity**_) accept an **IEnumerabe&lt;Claim&gt;** that should include the desired user claims for the request.
 
 The extension method `IsSuccessStatusCodeOrThrow` will validate that the status code in the response is a valid one (in the 2xx range) or it will read the content of the non valid response trying to add context to the failed test.
+
+For this basic scenario the default TestServer schema is used and configured. It´s value is "TestServer" and is defined in the class _*TestServerDefaults*_.
