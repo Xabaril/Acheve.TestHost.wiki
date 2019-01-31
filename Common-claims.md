@@ -1,10 +1,10 @@
 ## Common Claims
 
-You can configure common claims that will be issued to the _**ClaimsPrincipal**_ in addition to the received claims.
+In the _**TestServerOptions**_ you can configure a collection of common claims that will be included in the _**ClaimsPrincipal**_ instance in addition to the received claims.
 
 ```
 services.AddAuthentication(TestServerAuthenticationDefaults.AuthenticationScheme)
-    .AddTestServerAuthentication(options =>
+    .AddTestServer(options =>
     {
         options.CommonClaims = new[]
         {
