@@ -24,12 +24,26 @@ In this case, we should register the TestServer authentication handler with the 
 ```
 public void ConfigureServices(IServiceCollection services)
 {
-    services.AddAuthentication(TestServerAuthenticationDefaults.AuthenticationScheme)
-        .AddTestServerAuthentication("Bearer");
+    services.AddAuthentication(TestServerDefaults.AuthenticationScheme)
+        .AddTestServer("Bearer");
 
-    var mvcCoreBuilder = services.AddMvcCore();
+    var mvcCoreBuilder = services.AddMvcCore()
+        .SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+
     ApiConfiguration.ConfigureCoreMvc(mvcCoreBuilder);
 }
 ```
 
-So in this scenario, the TestServerAuthentication mimics the authentication scheme expected by the API.
+And we must include the schema we want to use when we use the _**.WithIdentity**_ extension method:
+
+```
+[Fact]
+public async Task Authorized_User_Should_Get_200_Using_A_Specific_Scheme()
+{
+    var response = await _fixture.Server.CreateHttpApiRequest<ValuesController>(controller => controller.ValuesWithSchema())
+        .WithIdentity(Identities.User, "Bearer")
+        .GetAsync();
+
+     await response.IsSuccessStatusCodeOrThrow();
+}
+```
