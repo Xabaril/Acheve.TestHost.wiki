@@ -2,7 +2,7 @@
 
 In the TestServer startup class you should include the authentication service and configure the .Net Core authentication handlers you want to use. In this case, the TestServer handler with its default scheme as the default scheme.
 
-```
+```csharp
 public class TestStartup
 {
     public void ConfigureServices(IServiceCollection services)
@@ -31,7 +31,7 @@ public class TestStartup
 
 In your tests you can use an **HttpClient** with default credentials or build the request with the server **RequestBuilder** and the desired claims:
 
-```
+```csharp
     public class VauesWithDefaultUserTests : IDisposable
     {
         private readonly TestServer _server;
