@@ -2,7 +2,7 @@ Starting in version 2.0.0 we have introduced a custom events class that expose f
 
 You can use these events in the standard way:
 
-```
+```csharp
 public void ConfigureServices(IServiceCollection services)
 {
     services.AddAuthentication(TestServerDefaults.AuthenticationScheme)
@@ -38,7 +38,7 @@ Header value: {scheme} [serialized data]
 In this event you have the chance to access the full authentication context with two main purposes:
 * Set the Token value of the context from other source. For example, you send a custom header with a value that identify a serialized **AuthenticationTicket** in a database. You can set ```context.Ticket = "Your serialized ticket"``` instead of use the **.WithIdentity** extension methods.
 
-```
+```csharp
     .AddTestServer(options =>
     {
         options.Events = new TestServerEvents
@@ -55,7 +55,7 @@ In this event you have the chance to access the full authentication context with
     });
 ```
 * Completely bypass the handler and call the _Success_, _Fail_ or _NoResult_ methods in the event. In this case, the handler will use the authentication context result.
-```
+```csharp
     .AddTestServer(options =>
     {
         options.Events = new TestServerEvents
