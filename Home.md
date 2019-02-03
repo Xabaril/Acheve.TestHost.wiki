@@ -11,7 +11,7 @@ _Acheve.TestHost_ implements an authentication middleware and several extension 
 Other important aspect in integration tests is maintain the URI endpoints you want to test.
 Usually you end with code like this:
 
-```
+```csharp
 var request = _server.CreateRequest("api/values/public");
 var response = await request.GetAsync();
 ```
@@ -26,7 +26,7 @@ This has several problems:
 
 With _Acheve.TestHost_ you can create the URI dynamically using the attribute routing directly from your controllers.
 
-```
+```csharp
 var request = _server.CreateHttpApiRequest<ValuesController>(controller=>controller.PublicValues());
 var response = await request.GetAsync();
 ```
