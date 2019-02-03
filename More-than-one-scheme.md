@@ -6,7 +6,7 @@ To allow this scenario, you must configure three elements:
 
 ### Register a TestServer for each scheme
 
-```
+```csharp
 public void ConfigureServices(IServiceCollection services)
 {
     // Register Authentication
@@ -25,7 +25,7 @@ public void ConfigureServices(IServiceCollection services)
 
 You must configure the schemes you want to process. You have two options:
 * Authorize attribute
-```
+```csharp
 [Authorize(AuthenticationSchemes = "scheme1, scheme2")]
 [HttpGet("schema")]
 public IActionResult ValuesWithSchema()
@@ -34,7 +34,7 @@ public IActionResult ValuesWithSchema()
 }
 ```
 * Authorization policy
-```
+```csharp
 options.AddPolicy(Default, builder =>
 {
     builder.RequireAuthenticatedUser();
@@ -46,7 +46,7 @@ Either the one you choose, the behavior is the same. The default authentication 
 
 ### Add a call to _.WithIdentity_ per scheme in the request
 You should include a call to **.WithIdentity** per schema in the tests.
-```
+```csharp
 [Fact]
 public async Task When_Use_Different_Schemas_We_Are_Authenticated()
 {
