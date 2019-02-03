@@ -10,7 +10,7 @@ But in some scenarios, where you have more than one authentication schema config
 
 We can do this by setting the _**AuthenticationSchemes**_ in the Authorize attribute or in the authorization policy.
 
-```
+```csharp
 [Authorize(AuthenticationSchemes = "Bearer")]
 [HttpGet("scheme")]
 public IActionResult ValuesWithSchema()
@@ -21,7 +21,7 @@ public IActionResult ValuesWithSchema()
 
 In this case, we should register the TestServer authentication handler with the scheme we expect to use:
 
-```
+```csharp
 public void ConfigureServices(IServiceCollection services)
 {
     services.AddAuthentication(TestServerDefaults.AuthenticationScheme)
@@ -36,7 +36,7 @@ public void ConfigureServices(IServiceCollection services)
 
 And we must include the scheme we want to use when we use the _**.WithIdentity**_ extension method:
 
-```
+```csharp
 [Fact]
 public async Task Authorized_User_Should_Get_200_Using_A_Specific_Scheme()
 {
